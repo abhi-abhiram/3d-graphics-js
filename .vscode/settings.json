@@ -1,0 +1,47 @@
+{
+  // Disable GitHub Copilot
+  "github.copilot.enable": {
+    "*": false
+  },
+
+  // Disable inline suggestions
+  "editor.inlineSuggest.enabled": false,
+
+  // Disable AI-powered IntelliSense
+  "editor.suggest.showWords": false,
+
+  // Enhanced JavaScript/TypeScript IntelliSense
+  "javascript.suggest.autoImports": true,
+  "javascript.suggest.enabled": true,
+  "javascript.suggest.paths": true,
+  "javascript.suggest.names": true,
+  "javascript.validate.enable": true,
+  "javascript.inlayHints.parameterNames.enabled": "all",
+  "javascript.inlayHints.functionLikeReturnTypes.enabled": true,
+  "javascript.inlayHints.parameterTypes.enabled": true,
+  "javascript.inlayHints.variableTypes.enabled": true,
+
+  // Enable TypeScript checking in JS files
+  "js/ts.implicitProjectConfig.checkJs": true,
+
+  // HTML IntelliSense
+  "html.suggest.html5": true,
+  "html.autoClosingTags": true,
+
+  // Enable Emmet for better HTML workflow
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact"
+  },
+
+  // Better IntelliSense UI
+  "editor.suggestSelection": "first",
+  "editor.suggest.localityBonus": true,
+  "editor.suggest.shareSuggestSelections": true,
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+  "editor.parameterHints.enabled": true,
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true
+  }
+}
