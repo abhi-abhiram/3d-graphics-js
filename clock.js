@@ -13,12 +13,10 @@ function draw() {
   ctx.fillStyle = "rgb(73,57,44)";
   ctx.fill();
 
-  ctx.beginPath();
-  ctx.arc(ORIGIN[0], ORIGIN[1], 170, 0, 2 * Math.PI);
-  ctx.closePath();
-  ctx.strokeStyle = "rgb(225, 242, 254)";
-  ctx.lineWidth = 5;
-  ctx.stroke();
+  ctx.fillStyle = "rgb(225, 242, 254)";
+  ctx.fillRect(200 * Math.cos(Math.PI), 60, 5, 30);
+
+  // for (let i = 1; i <= 12; i++) {}
 }
 
 draw();
