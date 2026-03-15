@@ -19,4 +19,4 @@ function draw() {
   // for (let i = 1; i <= 12; i++) {}
 }
 
-draw();
+export { draw };
