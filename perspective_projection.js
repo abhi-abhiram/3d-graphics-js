@@ -1,3 +1,5 @@
+import { rotate } from "./utils";
+
 let cube = [
   [-1, -1, 1],
   [1, -1, 1],
@@ -89,69 +91,4 @@ function translate_point(point) {
  */
 function scalar_mul(point, s) {
   return point.map((value) => value * s);
-}
-
-const Rx = [
-  [1, 0, 0],
-  [0, Math.cos, neg_of(Math.sin)],
-  [0, Math.sin, Math.cos],
-];
-
-const Ry = [
-  [Math.cos, 0, Math.sign],
-  [0, 1, 0],
-  [neg_of(Math.sign), 0, Math.cos],
-];
-
-const Rz = [
-  [Math.cos, neg_of(Math.sin), 0],
-  [Math.sin, Math.cos, 0],
-  [0, 0, 1],
-];
-
-/**
- *
- * @param {Array<number>} point
- * @param {number} angle
- * @param {'x' | 'y' | 'z'} [axis="x"]
- *
- * @return {Array<number>}
- */
-function rotate(angle, point, axis = "x") {
-  const getRMatrix = () => {
-    return {
-      x: Rx,
-      y: Ry,
-      z: Rz,
-    }[axis];
-  };
-
-  const R_Matrix = getRMatrix();
-
-  const newPoint = [];
-
-  for (let i = 0; i < 3; i++) {
-    let point_i = 0;
-
-    for (let j = 0; j < 3; j++) {
-      let multiplier = R_Matrix[i][j];
-      point_i +=
-        typeof multiplier === "number"
-          ? multiplier * point[j]
-          : multiplier(angle) * point[j];
-    }
-
-    newPoint.push(point_i);
-  }
-
-  return newPoint;
-}
-
-/**
- * @param {((num:number)=>number)} num
- *
- * @returns {(num:number)=>number}
- */
-function neg_of(num) {
-  return (input) => -1 * num(input);
 }
