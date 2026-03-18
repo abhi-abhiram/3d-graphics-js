@@ -1,4 +1,4 @@
-import { rotate } from "./utils";
+import { rotate } from "./utils.js";
 
 let cube = [
   [-1, -1, 1],
