@@ -1,14 +1,14 @@
-import { rotate } from "./utils.js";
+import { rotate, scalar_mul, translate_origin } from "./utils.js";
 
 let cube = [
+  [-1, -1, 3],
+  [1, -1, 3],
+  [1, 1, 3],
+  [-1, 1, 3],
   [-1, -1, 1],
   [1, -1, 1],
   [1, 1, 1],
   [-1, 1, 1],
-  [-1, -1, -1],
-  [1, -1, -1],
-  [1, 1, -1],
-  [-1, 1, -1],
 ].map((point) => scalar_mul(point, 100));
 
 const lineDraw = [
@@ -30,38 +30,52 @@ const ctx = canvas.getContext("2d");
 
 export function draw() {
   setInterval(() => {
-    ctx.clearRect(0, 0, C_HEIGHT, C_WIDTH);
+    ctx.clearRect(0, 0, C_WIDTH, C_HEIGHT);
     animate_cube();
-    draw_dot(translate_point([0, 0, 0]));
+    draw_dot(screen([0, 0, 0]));
   }, 1000 / 60);
 }
 
-let start_angle = 0;
 
 /** @type {Array<Array<number>>} */
 let newCube = [];
 
 function animate_cube() {
-  let dtheta = Math.PI / 1000;
+  let dtheta = 0.01;
 
-  newCube = cube.map((point) => rotate(start_angle, point, "z"));
 
-  newCube = newCube.map((point) => rotate(start_angle, point, "x"));
+  if (newCube.length === 0) {
+    newCube = cube
+  }
 
-  newCube = newCube.map((point) =>
-    translate_point(rotate(start_angle, point, "y")),
-  );
+  newCube = newCube.map((point) => {
+    let p = translate_origin(point, [0, 0, 200])
+    p = rotate(dtheta, p, "y")
+    // p = rotate(dtheta, p, "z")
+    // p = rotate(dtheta, p, "x")
+    return translate_origin(p, [0, 0, -200])
+  })
 
   lineDraw.forEach((line) => {
     ctx.beginPath();
-    ctx.moveTo(newCube[line[3]][0], newCube[line[3]][1]);
+
+    const points = line.map(i => newCube[i])
+    if (points.some((p) => p[2] <= 0)) return;
+
+    const d = 70;
+
+    const p_translated = screen(perspective(newCube[line[3]], d))
+    ctx.moveTo(p_translated[0], p_translated[1]);
+
     line.forEach((point) => {
-      ctx.lineTo(newCube[point][0], newCube[point][1]);
+      const p_translated = screen(perspective(newCube[point], d));
+      ctx.lineTo(p_translated[0], p_translated[1]);
     });
+
+    ctx.strokeStyle = "#B0E4CC"
     ctx.stroke();
   });
 
-  start_angle += dtheta;
 }
 
 /**
@@ -80,15 +94,14 @@ function draw_dot(point, r = 5) {
  * @param {Array<number>} point
  *
  */
-function translate_point(point) {
+function screen(point) {
   return [point[0] + C_WIDTH / 2, C_HEIGHT / 2 - point[1], point[2]];
 }
 
 /**
- *
- * @param {Array<number>} point
- * @param {number} s
+ * 
+ * 
  */
-function scalar_mul(point, s) {
-  return point.map((value) => value * s);
+function perspective(point, d) {
+  return [d * (point[0] / point[2]), d * (point[1] / point[2]), point[2]]
 }

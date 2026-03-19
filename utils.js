@@ -5,9 +5,9 @@ const Rx = [
 ];
 
 const Ry = [
-  [Math.cos, 0, Math.sign],
+  [Math.cos, 0, Math.sin],
   [0, 1, 0],
-  [neg_of(Math.sign), 0, Math.cos],
+  [neg_of(Math.sin), 0, Math.cos],
 ];
 
 const Rz = [
@@ -65,4 +65,21 @@ export function rotate(angle, point, axis = "x") {
  */
 export function neg_of(num) {
   return (input) => -1 * num(input);
+}
+
+/**
+ * @param {Array<number>} origin 
+ * @param {Array<number>} point
+ */
+export function translate_origin(point, origin) {
+  return [point[0] - origin[0], point[1] - origin[1], point[2] - origin[2]]
+}
+
+/**
+ *
+ * @param {Array<number>} point
+ * @param {number} s
+ */
+export function scalar_mul(point, s) {
+  return point.map((value) => value * s);
 }

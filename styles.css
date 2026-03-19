@@ -2,4 +2,9 @@
     margin-top: 100px;
     display: flex;
     justify-content: center;
+    background-color: #091413;
+}
+
+body {
+    background-color:#285A48 ;
 }
